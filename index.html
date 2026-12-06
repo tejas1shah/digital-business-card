@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Visiting Card</title>
+
+<style>
+:root{
+    --primary:#0f172a;
+    --secondary:#2563eb;
+    --card:#ffffff;
+    --background:#f3f4f6;
+    --text:#1f2937;
+    --shadow:0 10px 30px rgba(0,0,0,0.12);
+}
+
+@media (prefers-color-scheme: dark){
+    :root{
+        --background:#0f172a;
+        --card:#1e293b;
+        --text:#f8fafc;
+    }
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI,Tahoma,Geneva,Verdana,sans-serif;
+}
+
+body{
+    background:var(--background);
+    color:var(--text);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.card{
+    background:var(--card);
+    max-width:420px;
+    width:100%;
+    border-radius:24px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+}
+
+.header{
+    background:linear-gradient(135deg,#2563eb,#1e40af);
+    padding:30px 20px;
+    text-align:center;
+    color:white;
+}
+
+.profile-img{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    border:4px solid white;
+    object-fit:cover;
+    margin-bottom:15px;
+}
+
+.name{
+    font-size:28px;
+    font-weight:700;
+}
+
+.designation{
+    opacity:0.95;
+    margin-top:8px;
+}
+
+.company{
+    margin-top:5px;
+    font-size:14px;
+}
+
+.content{
+    padding:25px;
+}
+
+.info{
+    margin-bottom:20px;
+}
+
+.info p{
+    margin-bottom:10px;
+    word-break:break-word;
+}
+
+.actions{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin-bottom:24px;
+}
+
+.btn{
+    text-decoration:none;
+    text-align:center;
+    padding:12px;
+    border-radius:10px;
+    color:white;
+    background:var(--secondary);
+    font-weight:600;
+    transition:.3s;
+}
+
+.btn:hover{
+    opacity:.9;
+    transform:translateY(-2px);
+}
+
+.save-contact{
+    background:#10b981;
+}
+
+.whatsapp{
+    background:#25d366;
+}
+
+.linkedin{
+    background:#0077b5;
+}
+
+.qr-section{
+    text-align:center;
+    margin-top:20px;
+}
+
+.qr-section img{
+    width:180px;
+    border-radius:12px;
+}
+
+.about{
+    margin-top:20px;
+    line-height:1.6;
+}
+
+.footer{
+    text-align:center;
+    padding:20px;
+    font-size:13px;
+    opacity:0.7;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="header">
+
+        <!-- Replace image URL -->
+        <img class="profile-img"
+             src="https://drive.google.com/file/d/1A2W35D2fEb82FQypZx0bxszImWWTZxvP/view?usp=sharing"
+             alt="Profile Image">
+
+        <div class="name">Tejas Shah</div>
+
+        <div class="designation">
+            Chief Technology Officer
+        </div>
+
+        <div class="company">
+            Yactraq Online Inc.
+        </div>
+
+    </div>
+
+    <div class="content">
+
+        <div class="info">
+            <p>📞 +91 9870252057</p>
+            <p>✉ tejas.shah@yactraq.com</p>
+            <p>🌐 https://www.yactraq.com</p>
+            <p>📍 Mumbai, India</p>
+        </div>
+
+        <div class="actions">
+
+            <a class="btn"
+               href="tel:+919870252057">
+               Call
+            </a>
+
+            <a class="btn"
+               href="mailto:tejas.shah@yactraq.com">
+               Email
+            </a>
+
+            <a class="btn whatsapp"
+               href="https://wa.me/919870252057">
+               WhatsApp
+            </a>
+
+            <a class="btn linkedin"
+               href="https://www.linkedin.com/in/tejas-shah-7a760b6">
+               LinkedIn
+            </a>
+
+        </div>
+
+        <div style="margin-bottom:20px;">
+            <a class="btn save-contact"
+               href="#"
+               onclick="downloadVCard()">
+               Save Contact
+            </a>
+        </div>
+
+        <div class="about">
+            <h3>About</h3>
+            <br>
+
+            <p>
+                Conversational AI for contact centers with a focus on cost savings having holistic view of the systems.
+            </p>
+        </div>
+
+        <div class="qr-section">
+
+            <h3>Scan to Connect</h3>
+            <br>
+
+            <!-- Replace with actual QR Image -->
+            <img src="qr-code.png"
+                 alt="QR Code">
+
+            <p style="margin-top:10px;">
+                Scan this QR code to access
+                this digital business card.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="footer">
+        © 2026 Tejas Shah| Digital Visiting Card
+    </div>
+
+</div>
+
+<script>
+function downloadVCard() {
+
+const vCardData =
+`BEGIN:VCARD
+VERSION:3.0
+FN:Tejas Shah
+ORG:Yactraq Online Inc.
+TITLE:Chief Technology Officer
+TEL:+919870252057
+EMAIL:tejas.shah@yactraq.com
+URL:https://www.yactraq.com
+ADR:;;Mumbai;Maharashtra;India
+END:VCARD`;
+
+const blob = new Blob(
+[vCardData],
+{type:'text/vcard'}
+);
+
+const link = document.createElement('a');
+
+link.href = window.URL.createObjectURL(blob);
+link.download = 'Tejas.vcf';
+
+document.body.appendChild(link);
+link.click();
+document.body.removeChild(link);
+}
+</script>
+
+</body>
+</html>
